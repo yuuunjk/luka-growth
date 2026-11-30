@@ -93,11 +93,6 @@
     </div>
   </header>
 
-  <div class="demo-bar" id="demoBar" hidden>
-    <span>🌼 예시 기록으로 보고 있어요</span>
-    <button class="btn-soft" id="clearDemoBtn" type="button">예시 지우고 시작</button>
-  </div>
-
   <section class="stats">
     <div class="st">
       <div class="st-l">최근 키</div>
@@ -167,14 +162,14 @@
       <section class="card">
         <div class="ch">
           <span class="ct">📋 측정 기록 <small id="recCount" style="font-weight:600;color:var(--ink2)"></small></span>
-          <button class="btn-soft" id="sampleBtn" type="button" hidden>예시 채우기</button>
+          
         </div>
         <div id="recList"></div>
       </section>
     </div>
   </div>
 
-  <div class="footer">루카 성장기록 v1.0.0</div>
+  <div class="footer">루카 성장기록 v1.0.1</div>
 </div>
 
 <!-- 생활 치수 모달 -->
@@ -301,9 +296,9 @@
   function load(){
     try{
       var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if(raw && Array.isArray(raw.records)){ state = raw; return; }
+      if(raw && Array.isArray(raw.records) && !raw.isDemo){ state = raw; return; }
     }catch(e){}
-    state = seedDemo();
+    state = { records: [], life: [], isDemo: false };
   }
   function save(){
     localStorage.setItem(KEY, JSON.stringify(state));
@@ -456,8 +451,6 @@
   function render(){
     renderAge();
     var recs = activeRecords(), lifes = activeLife();
-    document.getElementById('demoBar').hidden = !state.isDemo;
-    document.getElementById('sampleBtn').hidden = recs.length > 0;
     renderStats(recs);
     renderChart(recs);
     renderLife(lifes);
@@ -561,14 +554,6 @@
     }
   });
 
-  document.getElementById('clearDemoBtn').addEventListener('click', () => {
-    state = {records:[], life:[], isDemo:false};
-    save(); render(); toast('예시 기록을 지웠어요.');
-  });
-  document.getElementById('sampleBtn').addEventListener('click', () => {
-    state = seedDemo();
-    save(); render(); toast('예시 기록을 불러왔어요.');
-  });
 
   // Sync & settings
   function setSyncBtn(mode, txt){
