@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2B8F63">
+<title>루카 성장기록</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  @font-face{font-family:'Pretendard';src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
+  @font-face{font-family:'Pretendard';src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap;}
+  @font-face{font-family:'Pretendard';src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+  :root{
+    --bg:#F5F8F6;--card:#FFFFFF;--line:#E1ECE6;--ink:#1F2D27;--ink2:#5D7167;--ink3:#879B91;
+    --green:#2B8F63;--green-d:#21724E;--green-l:#E8F6EF;--amber:#B46B00;--amber-bg:#FFF5DF;
+    --blue:#2862A8;--blue-bg:#EBF3FF;--purple:#6B46A8;--purple-bg:#F3EEFF;
+  }
+  *{box-sizing:border-box;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;word-break:keep-all;}
+  body{margin:0;background:var(--bg);color:var(--ink);padding:14px 14px 32px;}
+  .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+  .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .logo{width:38px;height:38px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 3px 10px rgba(43,143,99,.18);}
+  .logo img{width:100%;height:100%;display:block;}
+  .title{font-size:18px;font-weight:700;line-height:1.2;}
+  .sub{font-size:12px;color:var(--ink2);margin-top:2px;}
+  .hdr-acts{display:flex;gap:6px;align-items:center;}
+  .btn-soft{border:1px solid #D6E4DD;background:#fff;color:#275340;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .btn-soft.ok{background:#E8F6EF;border-color:#B4DFC9;color:#1D6F4B;}
+  .btn-soft.err{background:#FFF0EF;border-color:#F0B5B0;color:#B23930;}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 11px;box-shadow:0 2px 10px rgba(25,65,45,.03);}
+  .st-l{font-size:11.5px;color:var(--ink2);font-weight:600;}
+  .st-v{font-size:20px;font-weight:700;margin-top:4px;color:var(--ink);}
+  .st-v small{font-size:12px;font-weight:600;margin-left:1px;color:var(--ink2);}
+  .st-d{font-size:11.5px;font-weight:600;color:var(--green);margin-top:3px;}
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start;}
+  @media(max-width:740px){.grid2{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 3px 12px rgba(25,65,45,.04);}
+  .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;flex-wrap:wrap;}
+  .ct{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;}
+  .pills{display:flex;gap:4px;flex-wrap:wrap;}
+  .pill{border:1px solid #DFEAE4;background:#F5F9F7;color:var(--ink2);border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .pill.on{background:var(--green);border-color:var(--green);color:#fff;}
+  .chart-box{background:#FAFDFB;border:1px solid #E4EFE9;border-radius:14px;padding:10px 8px 8px;}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--ink2);margin-top:6px;justify-content:center;flex-wrap:wrap;}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:999px;margin-right:4px;vertical-align:middle;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .fld{background:#F7FAF8;border:1px solid #DCE7E1;border-radius:12px;padding:8px 10px;}
+  .fld label{display:block;font-size:11px;color:var(--ink2);font-weight:600;margin-bottom:3px;}
+  .fld input{width:100%;border:none;background:transparent;font-size:14px;font-weight:700;color:var(--ink);outline:none;padding:0;}
+  .fld input::placeholder{color:#C5D1CB;font-weight:400;}
+  .btn-main{width:100%;margin-top:10px;padding:11px;border-radius:12px;border:none;background:var(--green);color:#fff;font-size:14px;font-weight:700;cursor:pointer;}
+  .btn-main:active{background:var(--green-d);}
+  .life-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .life{background:#FFFDF7;border:1px solid #EDE5D0;border-radius:13px;padding:10px 8px;text-align:center;}
+  .life-k{font-size:11px;color:#7D7057;font-weight:600;}
+  .life-v{font-size:14.5px;font-weight:700;color:#3F3626;margin-top:3px;}
+  .life-dt{font-size:10.5px;color:#9B8E74;margin-top:2px;}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #EEF4F0;font-size:13.5px;}
+  .row:last-child{border-bottom:none;padding-bottom:0;}
+  .slot{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;margin-left:5px;white-space:nowrap;}
+  .slot.am{background:var(--amber-bg);color:var(--amber);}
+  .slot.pm{background:var(--blue-bg);color:var(--blue);}
+  .slot.night{background:var(--purple-bg);color:var(--purple);}
+  .row-acts{display:flex;gap:4px;align-items:center;}
+  .ibtn{border:none;background:#F3F7F5;color:var(--ink2);border-radius:8px;padding:4px 7px;font-size:12px;cursor:pointer;}
+  .demo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFFDF5;border:1px dashed #E4D4A7;border-radius:13px;padding:8px 12px;font-size:12px;color:#766130;}
+  .empty{text-align:center;padding:20px 8px;color:var(--ink3);font-size:13px;}
+  .footer{text-align:center;padding:10px 0 4px;font-size:11.5px;color:#92A59B;font-weight:600;}
+  .ov{position:fixed;inset:0;background:rgba(20,38,29,.42);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;}
+  .ov[hidden]{display:none !important;}
+  .modal{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.2);}
+  .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .mh h3{margin:0;font-size:16px;}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1E3329;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .toast.on{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo"><img src="icon-192.png" alt="루카 성장기록"></div>
+      <div>
+        <div class="title">루카 성장기록</div>
+        <div class="sub" id="ageSub">2018년생 남아</div>
+      </div>
+    </div>
+    <div class="hdr-acts">
+      <button class="btn-soft" id="syncBtn" type="button">☁️ 시트 연동</button>
+    </div>
+  </header>
+
+  <div class="demo-bar" id="demoBar" hidden>
+    <span>🌼 예시 기록으로 보고 있어요</span>
+    <button class="btn-soft" id="clearDemoBtn" type="button">예시 지우고 시작</button>
+  </div>
+
+  <section class="stats">
+    <div class="st">
+      <div class="st-l">최근 키</div>
+      <div class="st-v" id="stHeight">—</div>
+      <div class="st-d" id="stHeightPct">기록 없음</div>
+    </div>
+    <div class="st">
+      <div class="st-l">최근 몸무게</div>
+      <div class="st-v" id="stWeight">—</div>
+      <div class="st-d" id="stBmi">BMI —</div>
+    </div>
+    <div class="st">
+      <div class="st-l">연간 성장</div>
+      <div class="st-v" id="stRate">—</div>
+      <div class="st-d" id="stProj">2개 이상 기록 시 계산</div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <section class="card">
+        <div class="ch">
+          <span class="ct">📈 성장 추세</span>
+          <div class="pills" id="metricPills">
+            <button class="pill on" data-m="height" type="button">키(cm)</button>
+            <button class="pill" data-m="weight" type="button">몸무게(kg)</button>
+          </div>
+        </div>
+        <div class="pills" id="slotFilterPills" style="margin-bottom:9px;">
+          <button class="pill on" data-sf="all" type="button">전체</button>
+          <button class="pill" data-sf="am" type="button">☀️ 오전만</button>
+          <button class="pill" data-sf="pm" type="button">🌤️ 오후만</button>
+          <button class="pill" data-sf="night" type="button">🌙 밤만</button>
+        </div>
+        <div class="chart-box" id="chartBox"></div>
+      </section>
+
+      <section class="card">
+        <div class="ch">
+          <span class="ct">👟 생활 치수 메모</span>
+          <button class="btn-soft" id="addLifeBtn" type="button">+ 치수 기록</button>
+        </div>
+        <div class="life-grid" id="lifeSummary"></div>
+        <div id="lifeHistory" style="margin-top:10px;"></div>
+      </section>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <section class="card">
+        <div class="ch">
+          <span class="ct" id="formTitle">✏️ 측정 기록하기</span>
+          <div class="pills" id="formSlotPills">
+            <button class="pill on" data-s="am" type="button">☀️ 오전</button>
+            <button class="pill" data-s="pm" type="button">🌤️ 오후</button>
+            <button class="pill" data-s="night" type="button">🌙 밤</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="fld"><label for="fDate">측정일자</label><input id="fDate" type="date"></div>
+          <div class="fld"><label for="fMemo">메모</label><input id="fMemo" type="text" placeholder="집 벽면 자 등"></div>
+          <div class="fld"><label for="fHeight">키 (cm)</label><input id="fHeight" type="number" step="0.1" placeholder="131.4"></div>
+          <div class="fld"><label for="fWeight">몸무게 (kg)</label><input id="fWeight" type="number" step="0.1" placeholder="28.6"></div>
+        </div>
+        <button class="btn-main" id="saveRecBtn" type="button">기록 저장하기</button>
+      </section>
+
+      <section class="card">
+        <div class="ch">
+          <span class="ct">📋 측정 기록 <small id="recCount" style="font-weight:600;color:var(--ink2)"></small></span>
+          <button class="btn-soft" id="sampleBtn" type="button" hidden>예시 채우기</button>
+        </div>
+        <div id="recList"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="footer">루카 성장기록 v1.0.0</div>
+</div>
+
+<!-- 생활 치수 모달 -->
+<div class="ov" id="lifeModal" hidden>
+  <div class="modal">
+    <div class="mh"><h3>👟 생활 치수 기록</h3><button class="ibtn" id="closeLifeBtn" type="button">✕</button></div>
+    <div class="form-grid">
+      <div class="fld"><label for="lDate">기록 날짜</label><input id="lDate" type="date"></div>
+      <div class="fld"><label for="lShoe">신발 (mm)</label><input id="lShoe" type="text" placeholder="215mm"></div>
+      <div class="fld"><label for="lCloth">옷 호수</label><input id="lCloth" type="text" placeholder="140호"></div>
+      <div class="fld"><label for="lTooth">치아 메모</label><input id="lTooth" type="text" placeholder="유치 빠짐 등"></div>
+    </div>
+    <button class="btn-main" id="saveLifeBtn" type="button">치수 저장하기</button>
+  </div>
+</div>
+
+<!-- 시트 연동 & 설정 모달 -->
+<div class="ov" id="syncModal" hidden>
+  <div class="modal">
+    <div class="mh"><h3>☁️ 기기 연동 · 설정</h3><button class="ibtn" id="closeSyncBtn" type="button">✕</button></div>
+    <div class="fld" style="margin-bottom:8px;">
+      <label for="birthIn">루카 생년월일 (또래 백분위 기준)</label>
+      <input id="birthIn" type="date">
+    </div>
+    <div class="fld" style="margin-bottom:8px;">
+      <label for="syncUrlIn">Google Apps Script /exec 주소</label>
+      <input id="syncUrlIn" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <button class="btn-main" id="saveSyncBtn" type="button">저장 후 동기화</button>
+    <button class="btn-soft" id="refreshAppBtn" type="button" style="width:100%;margin-top:8px;padding:10px;">🔄 웹앱 새로고침</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY = 'luka.growth.v1';
+  var SYNC_KEY = 'luka.growth.syncUrl.v1';
+  var BIRTH_KEY = 'luka.growth.birth.v1';
+
+  // 2017 질병관리청 소아청소년 성장도표 남아 (개월: [P25키, P50키, P75키, SD키, P25체중, P50체중, P75체중, SD체중])
+  var KDCA_BOYS = {
+    60:[107.4,110.5,113.6,4.6, 17.5,19.1,21.0,2.6],
+    72:[113.1,116.4,119.7,4.9, 19.4,21.4,23.8,3.3],
+    84:[118.7,122.2,125.7,5.2, 21.5,24.0,27.0,4.1],
+    96:[124.0,127.7,131.5,5.5, 23.9,27.0,30.8,5.1],
+    108:[129.1,133.1,137.1,5.9, 26.5,30.2,35.0,6.3],
+    120:[134.1,138.4,142.7,6.3, 29.4,33.9,39.8,7.6],
+    132:[139.6,144.3,149.1,7.0, 32.8,38.1,45.0,8.9],
+    144:[146.2,151.6,157.0,7.9, 37.2,43.2,50.8,10.0],
+    156:[153.8,159.5,165.1,8.3, 42.6,49.0,57.0,10.6]
+  };
+
+  function refAtMonths(m, metric){
+    var keys = Object.keys(KDCA_BOYS).map(Number).sort((a,b)=>a-b);
+    if(m <= keys[0]) m = keys[0];
+    if(m >= keys[keys.length-1]) m = keys[keys.length-1];
+    var lo = keys[0], hi = keys[keys.length-1];
+    for(var i=0;i<keys.length-1;i++){
+      if(m >= keys[i] && m <= keys[i+1]){ lo=keys[i]; hi=keys[i+1]; break; }
+    }
+    var t = lo === hi ? 0 : (m - lo) / (hi - lo);
+    var a = KDCA_BOYS[lo], b = KDCA_BOYS[hi];
+    var off = metric === 'height' ? 0 : 4;
+    return {
+      p25: a[off] + (b[off]-a[off])*t,
+      p50: a[off+1] + (b[off+1]-a[off+1])*t,
+      p75: a[off+2] + (b[off+2]-a[off+2])*t,
+      sd:  a[off+3] + (b[off+3]-a[off+3])*t
+    };
+  }
+
+  function normCDF(z){
+    var t = 1 / (1 + 0.2316419 * Math.abs(z));
+    var d = 0.3989423 * Math.exp(-z*z/2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+
+  function pctAt(val, months, metric){
+    var r = refAtMonths(months, metric);
+    var z = (val - r.p50) / (r.sd || 1);
+    var cdf = Math.round(normCDF(z) * 100);
+    return Math.max(1, Math.min(99, cdf));
+  }
+
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  function monthsBetween(bIso, dIso){
+    var b = new Date(bIso + 'T00:00:00'), d = new Date(dIso + 'T00:00:00');
+    return (d.getFullYear() - b.getFullYear())*12 + (d.getMonth() - b.getMonth()) + (d.getDate() - b.getDate())/30.4;
+  }
+
+  var state = { records: [], life: [], isDemo: false };
+  var metric = 'height';
+  var slotFilter = 'all';
+  var formSlot = 'am';
+  var editId = null;
+
+  function birthISO(){ return localStorage.getItem(BIRTH_KEY) || '2018-05-01'; }
+
+  function seedDemo(){
+    return {
+      isDemo: true,
+      records: [
+        {id:'d1', date:'2026-01-15', slot:'am', height:126.2, weight:25.8, memo:'겨울방학', updatedAt:1},
+        {id:'d2', date:'2026-03-10', slot:'am', height:127.3, weight:26.4, memo:'새학기', updatedAt:2},
+        {id:'d3', date:'2026-05-20', slot:'am', height:128.6, weight:27.1, memo:'생일 무렵', updatedAt:3},
+        {id:'d4', date:'2026-07-18', slot:'pm', height:129.0, weight:27.8, memo:'소아과', updatedAt:4},
+        {id:'d5', date:'2026-09-12', slot:'am', height:130.3, weight:28.1, memo:'가을 측정', updatedAt:5},
+        {id:'d6', date:'2026-11-30', slot:'am', height:131.4, weight:28.6, memo:'집 벽면 자', updatedAt:6}
+      ],
+      life: [
+        {id:'l1', date:'2026-05-20', shoe:'210mm', cloth:'130호', tooth:'유치 3개 빠짐', updatedAt:1},
+        {id:'l2', date:'2026-11-30', shoe:'215mm', cloth:'140호', tooth:'아래 앞니 영구치', updatedAt:2}
+      ]
+    };
+  }
+
+  function load(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(raw && Array.isArray(raw.records)){ state = raw; return; }
+    }catch(e){}
+    state = seedDemo();
+  }
+  function save(){
+    localStorage.setItem(KEY, JSON.stringify(state));
+    autoSync();
+  }
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('on'), 2000);
+  }
+
+  function activeRecords(){
+    return state.records.filter(r => !r.deleted).sort((a,b) => a.date.localeCompare(b.date) || a.updatedAt - b.updatedAt);
+  }
+  function activeLife(){
+    return state.life.filter(r => !r.deleted).sort((a,b) => b.date.localeCompare(a.date) || b.updatedAt - a.updatedAt);
+  }
+
+  function renderAge(){
+    var m = Math.max(0, Math.round(monthsBetween(birthISO(), todayISO())));
+    var y = Math.floor(m/12), rem = m % 12;
+    document.getElementById('ageSub').textContent = birthISO().slice(0,4) + '년생 남아 · 만 ' + y + '세 ' + rem + '개월';
+  }
+
+  function renderStats(recs){
+    var latest = recs[recs.length - 1];
+    if(!latest){
+      document.getElementById('stHeight').textContent = '—';
+      document.getElementById('stHeightPct').textContent = '기록 없음';
+      document.getElementById('stWeight').textContent = '—';
+      document.getElementById('stBmi').textContent = 'BMI —';
+      document.getElementById('stRate').textContent = '—';
+      document.getElementById('stProj').textContent = '2개 이상 기록 시 계산';
+      return;
+    }
+    var m = monthsBetween(birthISO(), latest.date);
+    if(latest.height){
+      var hp = pctAt(latest.height, m, 'height');
+      document.getElementById('stHeight').innerHTML = latest.height.toFixed(1) + '<small>cm</small>';
+      document.getElementById('stHeightPct').textContent = '또래 상위 ' + (100 - hp) + '% (' + hp + '백분위)';
+    }
+    if(latest.weight){
+      document.getElementById('stWeight').innerHTML = latest.weight.toFixed(1) + '<small>kg</small>';
+      if(latest.height){
+        var bmi = latest.weight / Math.pow(latest.height/100, 2);
+        var lbl = bmi < 14.5 ? '마른 편' : (bmi > 21.5 ? '통통한 편' : '정상');
+        document.getElementById('stBmi').textContent = 'BMI ' + bmi.toFixed(1) + ' · ' + lbl;
+      }
+    }
+    var hRecs = recs.filter(r => r.height);
+    if(hRecs.length >= 2){
+      var first = hRecs[0], last = hRecs[hRecs.length-1];
+      var days = (new Date(last.date) - new Date(first.date)) / 86400000;
+      if(days >= 14){
+        var perYr = ((last.height - first.height) / days) * 365.25;
+        document.getElementById('stRate').innerHTML = (perYr >= 0 ? '+' : '') + perYr.toFixed(1) + '<small>cm/년</small>';
+        document.getElementById('stProj').textContent = '1년 뒤 약 ' + (last.height + perYr).toFixed(1) + 'cm';
+      } else {
+        document.getElementById('stRate').textContent = '—';
+        document.getElementById('stProj').textContent = '2주 이상 간격 시 계산';
+      }
+    } else {
+      document.getElementById('stRate').textContent = '—';
+      document.getElementById('stProj').textContent = '2개 이상 기록 시 계산';
+    }
+  }
+
+  function renderChart(recs){
+    var box = document.getElementById('chartBox');
+    var list = recs.filter(r => (slotFilter === 'all' || r.slot === slotFilter) && r[metric] > 0);
+    if(!list.length){
+      box.innerHTML = '<div class="empty">이 시간대의 기록이 아직 없어요.</div>';
+      return;
+    }
+    var W = 360, H = 155, px = 30, py = 20, pw = W - px*2, ph = H - py - 24;
+    var refs = list.map(r => refAtMonths(monthsBetween(birthISO(), r.date), metric));
+    var vals = list.map(r => r[metric]).concat(refs.map(x => x.p25)).concat(refs.map(x => x.p75));
+    var minV = Math.min.apply(null, vals) - 1.5;
+    var maxV = Math.max.apply(null, vals) + 1.5;
+    if(maxV - minV < 4){ minV -= 2; maxV += 2; }
+
+    function xAt(i){ return list.length === 1 ? px + pw/2 : px + (pw * i) / (list.length - 1); }
+    function yAt(v){ return py + ph - ((v - minV) / (maxV - minV)) * ph; }
+
+    var bandTop = refs.map((rf, i) => (i===0?'M ':'L ') + xAt(i).toFixed(1) + ' ' + yAt(rf.p75).toFixed(1)).join(' ');
+    var bandBot = refs.slice().reverse().map((rf, i) => 'L ' + xAt(refs.length-1-i).toFixed(1) + ' ' + yAt(rf.p25).toFixed(1)).join(' ');
+    var p50Line = refs.map((rf, i) => xAt(i).toFixed(1) + ',' + yAt(rf.p50).toFixed(1)).join(' ');
+    var valLine = list.map((r, i) => xAt(i).toFixed(1) + ',' + yAt(r[metric]).toFixed(1)).join(' ');
+
+    var dots = list.map((r, i) => {
+      var cx = xAt(i).toFixed(1), cy = yAt(r[metric]).toFixed(1);
+      var isLast = i === list.length - 1;
+      var dt = r.date.slice(5).replace('-','/');
+      return (isLast ? '<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#fff" stroke="#24885C" stroke-width="2.8"/>'
+                     : '<circle cx="'+cx+'" cy="'+cy+'" r="3.8" fill="#24885C"/>') +
+             (isLast || i===0 || list.length <= 6 ? '<text x="'+cx+'" y="'+(H-5)+'" text-anchor="middle" font-size="9.5" fill="'+(isLast?'#24885C':'#6C7E75')+'" font-weight="'+(isLast?'700':'400')+'">'+dt+'</text>' : '') +
+             (isLast ? '<text x="'+cx+'" y="'+(Number(cy)-9)+'" text-anchor="middle" font-size="10.5" fill="#1F7550" font-weight="700">'+r[metric].toFixed(1)+'</text>' : '');
+    }).join('');
+
+    box.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'">' +
+      (list.length >= 2 ? '<path d="'+bandTop+' '+bandBot+' Z" fill="#E6F4EC" opacity="0.75"/>' : '') +
+      (list.length >= 2 ? '<polyline points="'+p50Line+'" fill="none" stroke="#9CC7B1" stroke-width="1.6" stroke-dasharray="4 3"/>' : '') +
+      (list.length >= 2 ? '<polyline points="'+valLine+'" fill="none" stroke="#24885C" stroke-width="2.8" stroke-linecap="round"/>' : '') +
+      dots +
+    '</svg>' +
+    '<div class="legend"><span><i class="dot" style="background:#24885C"></i>루카 기록</span><span><i class="dot" style="background:#9CC7B1"></i>또래 평균(25~75%)</span></div>';
+  }
+
+  function renderLife(lifes){
+    var top = lifes[0];
+    var dt = top ? top.date.slice(5).replace('-','/') : '';
+    document.getElementById('lifeSummary').innerHTML =
+      '<div class="life"><div class="life-k">신발</div><div class="life-v">'+(top&&top.shoe?esc(top.shoe):'—')+'</div>'+(dt?'<div class="life-dt">'+dt+'</div>':'')+'</div>' +
+      '<div class="life"><div class="life-k">옷 호수</div><div class="life-v">'+(top&&top.cloth?esc(top.cloth):'—')+'</div>'+(dt?'<div class="life-dt">'+dt+'</div>':'')+'</div>' +
+      '<div class="life"><div class="life-k">치아</div><div class="life-v">'+(top&&top.tooth?esc(top.tooth):'—')+'</div>'+(dt?'<div class="life-dt">'+dt+'</div>':'')+'</div>';
+
+    document.getElementById('lifeHistory').innerHTML = lifes.length ? lifes.map(l =>
+      '<div class="row">' +
+        '<div><b>'+l.date.slice(2).replace(/-/g,'.')+'</b> · '+[l.shoe,l.cloth,l.tooth].filter(Boolean).map(esc).join(' · ')+'</div>' +
+        '<button class="ibtn" data-ldel="'+l.id+'" type="button" title="삭제">✕</button>' +
+      '</div>'
+    ).join('') : '<div class="empty" style="padding:8px 0">아직 치수 기록이 없어요.</div>';
+  }
+
+  function renderRecords(recs){
+    document.getElementById('recCount').textContent = recs.length ? recs.length + '건' : '';
+    var rev = recs.slice().reverse();
+    var slotMeta = {am:['☀️ 오전','am'], pm:['🌤️ 오후','pm'], night:['🌙 밤','night']};
+    document.getElementById('recList').innerHTML = rev.length ? rev.map(r => {
+      var sm = slotMeta[r.slot] || slotMeta.am;
+      return '<div class="row">' +
+        '<div><b>'+r.date.slice(2).replace(/-/g,'.')+'</b><span class="slot '+sm[1]+'">'+sm[0]+'</span>' +
+          (r.memo ? '<div style="font-size:11.5px;color:var(--ink2);margin-top:2px;">'+esc(r.memo)+'</div>' : '') +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;">' +
+          '<span><b>'+(r.height?r.height.toFixed(1)+'cm':'')+'</b>'+(r.weight?' · '+r.weight.toFixed(1)+'kg':'')+'</span>' +
+          '<div class="row-acts">' +
+            '<button class="ibtn" data-redit="'+r.id+'" type="button" title="수정">✏️</button>' +
+            '<button class="ibtn" data-rdel="'+r.id+'" type="button" title="삭제">✕</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<div class="empty">아직 측정 기록이 없어요. 위에서 첫 기록을 남겨 보세요!</div>';
+  }
+
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function render(){
+    renderAge();
+    var recs = activeRecords(), lifes = activeLife();
+    document.getElementById('demoBar').hidden = !state.isDemo;
+    document.getElementById('sampleBtn').hidden = recs.length > 0;
+    renderStats(recs);
+    renderChart(recs);
+    renderLife(lifes);
+    renderRecords(recs);
+  }
+
+  // Events
+  document.getElementById('fDate').value = todayISO();
+  document.getElementById('lDate').value = todayISO();
+
+  document.getElementById('metricPills').addEventListener('click', e => {
+    var b = e.target.closest('[data-m]'); if(!b) return;
+    metric = b.dataset.m;
+    document.querySelectorAll('#metricPills .pill').forEach(x => x.classList.toggle('on', x===b));
+    renderChart(activeRecords());
+  });
+  document.getElementById('slotFilterPills').addEventListener('click', e => {
+    var b = e.target.closest('[data-sf]'); if(!b) return;
+    slotFilter = b.dataset.sf;
+    document.querySelectorAll('#slotFilterPills .pill').forEach(x => x.classList.toggle('on', x===b));
+    renderChart(activeRecords());
+  });
+  document.getElementById('formSlotPills').addEventListener('click', e => {
+    var b = e.target.closest('[data-s]'); if(!b) return;
+    formSlot = b.dataset.s;
+    document.querySelectorAll('#formSlotPills .pill').forEach(x => x.classList.toggle('on', x===b));
+  });
+
+  document.getElementById('saveRecBtn').addEventListener('click', () => {
+    var dt = document.getElementById('fDate').value || todayISO();
+    var h = parseFloat(document.getElementById('fHeight').value);
+    var w = parseFloat(document.getElementById('fWeight').value);
+    var memo = document.getElementById('fMemo').value.trim();
+    if(!h && !w){ toast('키 또는 몸무게를 입력해 주세요.'); return; }
+    if(state.isDemo){ state.records = []; state.life = []; state.isDemo = false; }
+    if(editId){
+      var rec = state.records.find(x => x.id === editId);
+      if(rec){ rec.date=dt; rec.slot=formSlot; rec.height=h||0; rec.weight=w||0; rec.memo=memo; rec.updatedAt=Date.now(); }
+      editId = null;
+      document.getElementById('formTitle').textContent = '✏️ 측정 기록하기';
+      document.getElementById('saveRecBtn').textContent = '기록 저장하기';
+      toast('기록을 수정했어요.');
+    } else {
+      state.records.push({id:'r_'+Date.now(), date:dt, slot:formSlot, height:h||0, weight:w||0, memo:memo, updatedAt:Date.now()});
+      toast('측정 기록을 저장했어요.');
+    }
+    document.getElementById('fHeight').value = '';
+    document.getElementById('fWeight').value = '';
+    document.getElementById('fMemo').value = '';
+    save(); render();
+  });
+
+  document.getElementById('recList').addEventListener('click', e => {
+    var ed = e.target.closest('[data-redit]');
+    if(ed){
+      var r = state.records.find(x => x.id === ed.dataset.redit);
+      if(!r) return;
+      editId = r.id;
+      document.getElementById('fDate').value = r.date;
+      document.getElementById('fHeight').value = r.height || '';
+      document.getElementById('fWeight').value = r.weight || '';
+      document.getElementById('fMemo').value = r.memo || '';
+      formSlot = r.slot || 'am';
+      document.querySelectorAll('#formSlotPills .pill').forEach(x => x.classList.toggle('on', x.dataset.s === formSlot));
+      document.getElementById('formTitle').textContent = '✏️ 기록 수정 중';
+      document.getElementById('saveRecBtn').textContent = '수정 완료';
+      window.scrollTo({top:0, behavior:'smooth'});
+      return;
+    }
+    var dl = e.target.closest('[data-rdel]');
+    if(dl){
+      var r2 = state.records.find(x => x.id === dl.dataset.rdel);
+      if(r2){ r2.deleted = true; r2.updatedAt = Date.now(); save(); render(); toast('기록을 지웠어요.'); }
+    }
+  });
+
+  document.getElementById('addLifeBtn').addEventListener('click', () => {
+    document.getElementById('lDate').value = todayISO();
+    document.getElementById('lifeModal').hidden = false;
+  });
+  document.getElementById('closeLifeBtn').addEventListener('click', () => { document.getElementById('lifeModal').hidden = true; });
+  document.getElementById('saveLifeBtn').addEventListener('click', () => {
+    var dt = document.getElementById('lDate').value || todayISO();
+    var sh = document.getElementById('lShoe').value.trim();
+    var cl = document.getElementById('lCloth').value.trim();
+    var th = document.getElementById('lTooth').value.trim();
+    if(!sh && !cl && !th){ toast('신발·옷·치아 중 하나 이상 입력해 주세요.'); return; }
+    if(state.isDemo){ state.records = []; state.life = []; state.isDemo = false; }
+    state.life.push({id:'l_'+Date.now(), date:dt, shoe:sh, cloth:cl, tooth:th, updatedAt:Date.now()});
+    document.getElementById('lShoe').value = '';
+    document.getElementById('lCloth').value = '';
+    document.getElementById('lTooth').value = '';
+    document.getElementById('lifeModal').hidden = true;
+    save(); render(); toast('생활 치수를 기록했어요.');
+  });
+  document.getElementById('lifeHistory').addEventListener('click', e => {
+    var dl = e.target.closest('[data-ldel]');
+    if(dl){
+      var l = state.life.find(x => x.id === dl.dataset.ldel);
+      if(l){ l.deleted = true; l.updatedAt = Date.now(); save(); render(); toast('치수 기록을 지웠어요.'); }
+    }
+  });
+
+  document.getElementById('clearDemoBtn').addEventListener('click', () => {
+    state = {records:[], life:[], isDemo:false};
+    save(); render(); toast('예시 기록을 지웠어요.');
+  });
+  document.getElementById('sampleBtn').addEventListener('click', () => {
+    state = seedDemo();
+    save(); render(); toast('예시 기록을 불러왔어요.');
+  });
+
+  // Sync & settings
+  function setSyncBtn(mode, txt){
+    var b = document.getElementById('syncBtn');
+    b.className = 'btn-soft' + (mode ? ' ' + mode : '');
+    b.textContent = txt;
+  }
+  async function syncNow(){
+    var url = (localStorage.getItem(SYNC_KEY) || '').trim();
+    if(!url) return;
+    setSyncBtn('', '☁️ 동기화 중…');
+    try{
+      var res = await fetch(url, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({records: state.isDemo?[]:state.records, life: state.isDemo?[]:state.life})
+      });
+      var j = await res.json();
+      if(j && j.ok){
+        state.records = j.records || [];
+        state.life = j.life || [];
+        state.isDemo = false;
+        localStorage.setItem(KEY, JSON.stringify(state));
+        render();
+        setSyncBtn('ok', '☁️ 동기화됨');
+      } else { setSyncBtn('err', '⚠️ 연동 오류'); }
+    }catch(e){ setSyncBtn('err', '⚠️ 연동 오류'); }
+  }
+  var autoT = null;
+  function autoSync(){
+    if(!(localStorage.getItem(SYNC_KEY)||'').trim()) return;
+    clearTimeout(autoT);
+    autoT = setTimeout(syncNow, 1500);
+  }
+
+  document.getElementById('syncBtn').addEventListener('click', () => {
+    document.getElementById('birthIn').value = birthISO();
+    document.getElementById('syncUrlIn').value = localStorage.getItem(SYNC_KEY) || '';
+    document.getElementById('syncModal').hidden = false;
+  });
+  document.getElementById('closeSyncBtn').addEventListener('click', () => { document.getElementById('syncModal').hidden = true; });
+  document.getElementById('saveSyncBtn').addEventListener('click', () => {
+    var b = document.getElementById('birthIn').value;
+    if(b) localStorage.setItem(BIRTH_KEY, b);
+    var u = document.getElementById('syncUrlIn').value.trim();
+    if(u) localStorage.setItem(SYNC_KEY, u); else localStorage.removeItem(SYNC_KEY);
+    document.getElementById('syncModal').hidden = true;
+    render();
+    if(u) syncNow(); else { setSyncBtn('', '☁️ 시트 연동'); toast('설정을 저장했어요.'); }
+  });
+  document.getElementById('refreshAppBtn').addEventListener('click', async () => {
+    if('serviceWorker' in navigator){
+      var regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+    if('caches' in window){
+      var ks = await caches.keys();
+      await Promise.all(ks.map(k => caches.delete(k)));
+    }
+    location.reload();
+  });
+
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  load(); render();
+  if((localStorage.getItem(SYNC_KEY)||'').trim()) syncNow();
+})();
+</script>
+</body>
+</html>
