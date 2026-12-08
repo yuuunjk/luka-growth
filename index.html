@@ -273,6 +273,43 @@
   var formSlot = 'am';
   var editId = null;
 
+  /* 🔄 새로고침해도 보던 화면 그대로 — 고른 칸(키/몸무게·오전/오후/밤)과 스크롤 위치를 이 기기에 남긴다 */
+  var VIEW_KEY = 'luka.growth.view.v1';
+  var viewState = (function(){
+    try{
+      var v = JSON.parse(localStorage.getItem(VIEW_KEY) || 'null');
+      return (v && typeof v === 'object') ? v : {};
+    }catch(e){ return {}; }
+  })();
+  if(viewState.metric === 'height' || viewState.metric === 'weight') metric = viewState.metric;
+  if(['all','am','pm','night'].indexOf(viewState.slotFilter) !== -1) slotFilter = viewState.slotFilter;
+  if(['am','pm','night'].indexOf(viewState.formSlot) !== -1) formSlot = viewState.formSlot;
+  var savedScroll = (typeof viewState.scrollY === 'number' && viewState.scrollY > 0) ? viewState.scrollY : 0;
+
+  function saveView(){
+    try{
+      localStorage.setItem(VIEW_KEY, JSON.stringify({
+        metric: metric, slotFilter: slotFilter, formSlot: formSlot,
+        scrollY: Math.round(window.scrollY || 0)
+      }));
+    }catch(e){}
+  }
+  var saveViewT = null;
+  function saveViewSoon(){
+    clearTimeout(saveViewT);
+    saveViewT = setTimeout(saveView, 300);
+  }
+  /* 아래로 잡아당겨 새로고침하면 pagehide 가 먼저 불린다 — 그때 스크롤 위치까지 적어 둔다 */
+  window.addEventListener('pagehide', saveView);
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) saveView(); });
+  window.addEventListener('scroll', saveViewSoon, { passive: true });
+
+  function paintViewPills(){
+    document.querySelectorAll('#metricPills .pill').forEach(x => x.classList.toggle('on', x.dataset.m === metric));
+    document.querySelectorAll('#slotFilterPills .pill').forEach(x => x.classList.toggle('on', x.dataset.sf === slotFilter));
+    document.querySelectorAll('#formSlotPills .pill').forEach(x => x.classList.toggle('on', x.dataset.s === formSlot));
+  }
+
   function birthISO(){ return localStorage.getItem(BIRTH_KEY) || '2018-05-01'; }
 
   function seedDemo(){
@@ -466,17 +503,20 @@
     metric = b.dataset.m;
     document.querySelectorAll('#metricPills .pill').forEach(x => x.classList.toggle('on', x===b));
     renderChart(activeRecords());
+    saveView();
   });
   document.getElementById('slotFilterPills').addEventListener('click', e => {
     var b = e.target.closest('[data-sf]'); if(!b) return;
     slotFilter = b.dataset.sf;
     document.querySelectorAll('#slotFilterPills .pill').forEach(x => x.classList.toggle('on', x===b));
     renderChart(activeRecords());
+    saveView();
   });
   document.getElementById('formSlotPills').addEventListener('click', e => {
     var b = e.target.closest('[data-s]'); if(!b) return;
     formSlot = b.dataset.s;
     document.querySelectorAll('#formSlotPills .pill').forEach(x => x.classList.toggle('on', x===b));
+    saveView();
   });
 
   document.getElementById('saveRecBtn').addEventListener('click', () => {
@@ -515,6 +555,7 @@
       document.getElementById('fMemo').value = r.memo || '';
       formSlot = r.slot || 'am';
       document.querySelectorAll('#formSlotPills .pill').forEach(x => x.classList.toggle('on', x.dataset.s === formSlot));
+      saveView();
       document.getElementById('formTitle').textContent = '✏️ 기록 수정 중';
       document.getElementById('saveRecBtn').textContent = '수정 완료';
       window.scrollTo({top:0, behavior:'smooth'});
@@ -617,7 +658,14 @@
   });
 
   if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  load(); render();
+  load();
+  paintViewPills();
+  render();
+  if(savedScroll > 0){
+    /* 글꼴·그래프가 자리를 잡은 뒤 한 번 더 맞춘다 */
+    requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+    setTimeout(() => window.scrollTo(0, savedScroll), 260);
+  }
   if((localStorage.getItem(SYNC_KEY)||'').trim()) syncNow();
 })();
 </script>
