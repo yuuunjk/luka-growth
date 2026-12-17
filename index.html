@@ -273,11 +273,14 @@
   var formSlot = 'am';
   var editId = null;
 
-  /* 🔄 새로고침해도 보던 화면 그대로 — 고른 칸(키/몸무게·오전/오후/밤)과 스크롤 위치를 이 기기에 남긴다 */
+  /* 🔄 새로고침해도 보던 화면 그대로 — 고른 칸(키/몸무게·오전/오후/밤)과 스크롤 위치를 남긴다
+     2026-12-18 — 보던 자리는 sessionStorage 에 둔다(사용자: "모든 앱은 종료했다가 새로 열면 가장 기본적인
+     홈화면을 열도록 해"). 같은 창에서 새로고침하면 그대로지만, 앱을 끝까지 닫았다 새로 열면 키·전체부터
+     맨 위에서 열린다. 성장 기록·생년월일은 그대로 localStorage 다. */
   var VIEW_KEY = 'luka.growth.view.v1';
   var viewState = (function(){
     try{
-      var v = JSON.parse(localStorage.getItem(VIEW_KEY) || 'null');
+      var v = JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null');
       return (v && typeof v === 'object') ? v : {};
     }catch(e){ return {}; }
   })();
@@ -288,7 +291,7 @@
 
   function saveView(){
     try{
-      localStorage.setItem(VIEW_KEY, JSON.stringify({
+      sessionStorage.setItem(VIEW_KEY, JSON.stringify({
         metric: metric, slotFilter: slotFilter, formSlot: formSlot,
         scrollY: Math.round(window.scrollY || 0)
       }));
