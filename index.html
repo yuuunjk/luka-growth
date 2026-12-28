@@ -66,13 +66,20 @@
   .hero-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
   .hero .eyebrow{color:var(--gold);}
   .date-pill{border:1px solid rgba(243,238,227,.18);background:rgba(243,238,227,.06);border-radius:999px;padding:4px 10px;font-size:10.5px;color:#D6D0C2;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap;}
-  .hero-mid{position:relative;z-index:1;}
-  .hero-num{display:flex;align-items:baseline;margin-top:8px;}
-  .hero-num .num{font-size:86px;font-weight:600;letter-spacing:-.045em;line-height:.98;color:#F6F1E6;font-variant-numeric:tabular-nums;}
-  .hero-num .unit{font-size:20px;font-weight:500;color:#A4ACB5;margin-left:6px;letter-spacing:0;}
-  .hero-side{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .hero-mid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num delta" "tags tags";column-gap:10px;align-items:end;}
+  .hero-num{grid-area:num;display:flex;align-items:baseline;margin-top:8px;}
+  .hero-num .num{font-size:80px;font-weight:600;letter-spacing:-.045em;line-height:.98;color:#F6F1E6;font-variant-numeric:tabular-nums;}
+  .hero-num .unit{font-size:19px;font-weight:500;color:#A4ACB5;margin-left:6px;letter-spacing:0;}
+  .hero-delta{grid-area:delta;text-align:right;padding-bottom:5px;align-self:end;flex:none;}
+  .hd-k{display:block;font-size:10px;font-weight:600;color:#8D98A4;letter-spacing:.02em;line-height:1.2;white-space:nowrap;}
+  .hd-v{display:inline-flex;align-items:center;gap:3px;font-size:21px;font-weight:700;color:var(--gold-2);letter-spacing:-.025em;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .hd-v .ic{width:13px;height:13px;}
+  .hd-v b{font-weight:700;}
+  .hd-v small{font-size:10.5px;font-weight:600;color:#C9B896;margin-left:1px;letter-spacing:0;}
+  .hd-s{display:block;font-size:9.5px;color:#7F8A96;font-weight:500;margin-top:2px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .hero-tags{grid-area:tags;display:flex;align-items:center;gap:8px;margin-top:10px;position:relative;z-index:1;min-width:0;}
   .tag-gold{background:rgba(201,164,106,.16);border:1px solid rgba(201,164,106,.42);color:var(--gold-2);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap;}
-  .hero-note{font-size:11.5px;color:#A7AFB8;font-weight:500;line-height:1.25;}
+  .hero-note{font-size:11.5px;color:#A7AFB8;font-weight:500;line-height:1.2;white-space:nowrap;}
   .note-m{display:none;}
 
   .gauge{margin-top:20px;position:relative;z-index:1;}
@@ -95,6 +102,9 @@
   .hero-line{height:1px;background:rgba(243,238,227,.10);margin:18px 0 15px;position:relative;z-index:1;}
   .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;position:relative;z-index:1;}
   .hk{font-size:10px;color:#8D98A4;font-weight:600;letter-spacing:.02em;line-height:1.2;}
+  .hk-row{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .delta-mini{display:inline-flex;align-items:center;gap:2px;font-size:9.5px;font-weight:700;color:var(--gold-2);background:rgba(201,164,106,.13);border:1px solid rgba(201,164,106,.32);border-radius:999px;padding:2px 6px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:0;}
+  .delta-mini .ic{width:8px;height:8px;}
   .hv{font-size:21px;font-weight:600;letter-spacing:-.02em;color:#F3EEE3;margin-top:3px;line-height:1.1;font-variant-numeric:tabular-nums;}
   .hv small{font-size:10.5px;color:#9FA8B2;font-weight:500;margin-left:2px;letter-spacing:0;}
   .hs{font-size:10.5px;color:#A7B0B9;margin-top:3px;font-weight:500;line-height:1.2;}
@@ -269,15 +279,22 @@
     .life-card{order:4;min-height:0;padding:13px 15px 12px;border-radius:20px;}
     .rec-card{order:5;min-height:0;padding:13px 15px 10px;border-radius:20px;}
 
-    .hero-mid{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:5px;}
-    .hero-num{margin-top:0;}
+    .hero-mid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num tags" "delta delta";column-gap:10px;margin-top:5px;align-items:end;}
+    .hero-num{grid-area:num;margin-top:0;}
     .hero-num .num{font-size:56px;}
     .hero-num .unit{font-size:15px;margin-left:4px;}
-    .hero-side{display:block;text-align:right;padding-bottom:3px;margin-top:0;flex:none;}
+    .hero-tags{grid-area:tags;display:block;text-align:right;justify-self:end;align-self:end;margin-top:0;padding-bottom:3px;}
     .tag-gold{padding:3px 9px;font-size:10px;}
-    .hero-note{font-size:9.5px;margin-top:4px;white-space:nowrap;}
+    .hero-note{display:block;font-size:9.5px;margin-top:4px;white-space:nowrap;}
     .note-d{display:none;}
-    .note-m{display:block;}
+    .note-m{display:inline;}
+    .hero-delta{grid-area:delta;display:flex;align-items:center;gap:3px;text-align:left;padding:0;margin-top:4px;min-width:0;}
+    .hero-delta .hd-k{order:1;font-size:10.5px;font-weight:600;color:var(--gold-2);letter-spacing:-.005em;line-height:1.2;white-space:nowrap;}
+    .hero-delta .hd-v{display:contents;font-size:10.5px;font-weight:600;color:var(--gold-2);letter-spacing:-.005em;line-height:1.2;}
+    .hero-delta .hd-v .ic{order:0;width:11px;height:11px;}
+    .hero-delta .hd-v b{order:2;font-size:13px;font-weight:700;letter-spacing:-.015em;font-variant-numeric:tabular-nums;}
+    .hero-delta .hd-v small{order:3;font-size:10.5px;font-weight:600;color:var(--gold-2);margin-left:0;}
+    .hero-delta .hd-s{order:4;display:block;margin-left:auto;padding-left:8px;font-size:9px;color:#7F8A96;font-weight:500;white-space:nowrap;line-height:1.2;}
     .gauge{margin-top:10px;}
     .gauge-head{margin-bottom:8px;}
     .gauge-val{font-size:10px;}
@@ -374,6 +391,9 @@
     .hero-num .num{font-size:48px;}
     .hero-num .unit{font-size:14px;}
     .hero-note{font-size:9.5px;}
+    .hero-delta{margin-top:4px;}
+    .delta-mini{font-size:8.5px;padding:1.5px 5px;gap:2px;}
+    .delta-mini .ic{width:7px;height:7px;}
     .gauge{margin-top:9px;}
     .gauge-head{margin-bottom:7px;}
     .gauge-val{font-size:9.5px;}
@@ -460,6 +480,8 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.8a4.2 4.2 0 0 0 .6-8.36A6 6 0 0 0 6.4 9.7 4.5 4.5 0 0 0 7.5 18.5Z"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M5 16.5l5.5-5.5 3.5 3.5L19.5 7"/><path d="M14.5 7h5v5"/></symbol>
+  <symbol id="i-arrow-dr" viewBox="0 0 24 24"><path d="M5 7.5l5.5 5.5 3.5-3.5L19.5 17"/><path d="M14.5 17h5v-5"/></symbol>
 </svg>
 
 <div class="app">
@@ -493,10 +515,14 @@
         </div>
         <div class="hero-mid">
           <div class="hero-num"><span class="num" id="heroNum">—</span><span class="unit">cm</span></div>
-          <div class="hero-side">
-            <span class="tag-gold" id="heroTag">백분위 —</span>
-            <div class="hero-note note-d" id="heroNoteD">키 기록을 남기면 또래 백분위가 보여요</div>
-            <div class="hero-note note-m" id="heroNoteM"></div>
+          <div class="hero-delta" id="heroDelta" hidden>
+            <span class="hd-k">지난 측정보다</span>
+            <span class="hd-v" id="heroDeltaV"></span>
+            <span class="hd-s" id="heroDeltaS"></span>
+          </div>
+          <div class="hero-tags">
+            <span class="tag-gold" id="heroTag">또래 상위 —</span>
+            <span class="hero-note"><span class="note-d" id="heroNoteD">키 기록을 남기면 또래 백분위가 보여요</span><span class="note-m" id="heroNoteM"></span></span>
           </div>
         </div>
         <div class="gauge is-empty" id="gauge">
@@ -515,7 +541,7 @@
         <div class="hero-line"></div>
         <div class="hero-stats">
           <div class="hs-col">
-            <div class="hk">몸무게</div>
+            <div class="hk-row"><span class="hk">몸무게</span><span class="delta-mini" id="weightDelta" hidden></span></div>
             <div class="hv" id="hvWeight">—</div>
             <div class="hs" id="hsWeightSub">아직 기록 없음</div>
           </div>
@@ -740,6 +766,18 @@
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round"><use href="#i-' + name + '"/></svg>';
   }
   function fmtDate(iso){ return String(iso || '—').slice(0,10).replace(/-/g,'.'); }
+  function fmtMD(iso){
+    var p = String(iso || '').slice(0,10).split('-');
+    if(p.length < 3) return fmtDate(iso);
+    return parseInt(p[1], 10) + '.' + p[2];
+  }
+  /* 변화 폭 표기 — 늘면 ↗, 줄면 ↘, 그대로면 화살표 없이 0.0 */
+  function deltaParts(d){
+    var v = Math.round(d * 10) / 10;
+    if(Math.abs(v) < 0.05) v = 0;
+    var arrow = v === 0 ? '' : ic(v > 0 ? 'arrow-ur' : 'arrow-dr', 2.3);
+    return { icon: arrow, txt: (v > 0 ? '+' : '') + v.toFixed(1) };
+  }
 
   function syncDateView(id){
     var inp = document.getElementById(id), v = document.getElementById(id + 'View');
@@ -859,6 +897,10 @@
     var heroTag = document.getElementById('heroTag');
     var heroNoteD = document.getElementById('heroNoteD');
     var heroNoteM = document.getElementById('heroNoteM');
+    var heroDelta = document.getElementById('heroDelta');
+    var heroDeltaV = document.getElementById('heroDeltaV');
+    var heroDeltaS = document.getElementById('heroDeltaS');
+    var weightDelta = document.getElementById('weightDelta');
     var gauge = document.getElementById('gauge');
     var gaugeFill = document.getElementById('gaugeFill');
     var gaugeMarker = document.getElementById('gaugeMarker');
@@ -867,11 +909,16 @@
     heroDate.textContent = latest ? fmtDate(latest.date) : '—';
 
     if(hLast){
-      var hp = pctAt(hLast.height, monthsBetween(birthISO(), hLast.date), 'height');
+      var hMonths = monthsBetween(birthISO(), hLast.date);
+      var hp = pctAt(hLast.height, hMonths, 'height');
+      var hRef = refAtMonths(hMonths, 'height');
+      var avgD = Math.round((hLast.height - hRef.p50) * 10) / 10;
+      if(Math.abs(avgD) < 0.05) avgD = 0;
+      var avgTxt = (avgD > 0 ? '+' : '') + avgD.toFixed(1);
       heroNum.textContent = hLast.height.toFixed(1);
-      heroTag.textContent = hp + '백분위';
-      heroNoteD.textContent = '또래 100명 중 ' + hp + '번째 · 상위 ' + (100 - hp) + '%';
-      heroNoteM.textContent = '또래 상위 ' + (100 - hp) + '%';
+      heroTag.textContent = '또래 상위 ' + (100 - hp) + '%';
+      heroNoteD.textContent = '평균 대비 ' + avgTxt + ' cm · 100명 중 ' + hp + '번째';
+      heroNoteM.textContent = '평균 대비 ' + avgTxt + ' cm';
       gaugeValM.textContent = '또래 100명 중 ' + hp + '번째';
       gauge.classList.remove('is-empty');
       var pos = Math.max(0, Math.min(100, ((hp - 1) / 98) * 100));
@@ -879,13 +926,26 @@
       gaugeMarker.style.left = pos.toFixed(1) + '%';
     } else {
       heroNum.textContent = '—';
-      heroTag.textContent = '백분위 —';
+      heroTag.textContent = '또래 상위 —';
       heroNoteD.textContent = '키 기록을 남기면 또래 백분위가 보여요';
       heroNoteM.textContent = '아직 기록 없음';
       gaugeValM.textContent = '기록 없음';
       gauge.classList.add('is-empty');
       gaugeFill.style.width = '0%';
       gaugeMarker.style.left = '0%';
+    }
+
+    // 지난 측정 대비 키 변화 폭 — 직전 키 기록이 없으면 통째로 숨긴다
+    if(hLast && hRecs.length >= 2){
+      var hPrev = hRecs[hRecs.length - 2];
+      var hd = deltaParts(hLast.height - hPrev.height);
+      heroDeltaV.innerHTML = hd.icon + '<b>' + hd.txt + '</b><small>cm</small>';
+      heroDeltaS.textContent = fmtMD(hPrev.date) + ' · ' + hPrev.height.toFixed(1) + ' cm';
+      heroDelta.hidden = false;
+    } else {
+      heroDelta.hidden = true;
+      heroDeltaV.innerHTML = '';
+      heroDeltaS.textContent = '';
     }
 
     // 몸무게 · BMI
@@ -908,6 +968,17 @@
     } else {
       hvWeight.textContent = '—';
       hsWeightSub.textContent = '아직 기록 없음';
+    }
+
+    // 지난 측정 대비 몸무게 변화 폭 — 직전 몸무게 기록이 없으면 배지를 숨긴다
+    if(wLast && wRecs.length >= 2){
+      var wPrev = wRecs[wRecs.length - 2];
+      var wd = deltaParts(wLast.weight - wPrev.weight);
+      weightDelta.innerHTML = wd.icon + wd.txt + ' kg';
+      weightDelta.hidden = false;
+    } else {
+      weightDelta.hidden = true;
+      weightDelta.innerHTML = '';
     }
 
     // 몸무게 백분위

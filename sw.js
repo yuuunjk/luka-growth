@@ -1,5 +1,5 @@
-/* v1.1.0 — 2026-12-28 — 2안 Oura · 웰니스 에디토리얼 전면 리뉴얼(반응형 3해상도) · 로컬 PretendardVariable 폰트 캐시 추가 */
-const CACHE = 'luka-growth-v1.1.0';
+/* v1.1.0-r2 — 2026-12-29 — 히어로 카드에 지난 측정 대비 변화 폭 · 또래 상위 백분위 · 평균 대비 차이 반영 */
+const CACHE = 'luka-growth-v1.1.0-r2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './fonts/PretendardVariable.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
